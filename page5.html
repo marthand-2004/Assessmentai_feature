@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#505f76",
+                        "inverse-primary": "#c3c0ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-container": "#a44100",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-dim": "#d8dadc",
+                        "tertiary": "#7e3000",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-fixed": "#e2dfff",
+                        "surface": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#4f46e5",
+                        "primary": "#3525cd",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#464555",
+                        "on-secondary-container": "#54647a",
+                        "on-tertiary-container": "#ffd2be",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-secondary-fixed": "#0b1c30",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "outline": "#777587",
+                        "background": "#f7f9fb",
+                        "outline-variant": "#c7c4d8",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4d44e3",
+                        "inverse-surface": "#2d3133",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "panel-gap": "24px",
+                        "stack-sm": "8px",
+                        "container-padding": "32px",
+                        "grid-unit": "8px",
+                        "navbar-height": "64px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "sidebar-width": "260px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "h3": ["Plus Jakarta Sans"],
+                        "h1": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "h2": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "h3": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "h1": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "h2": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .scale-98:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface">
+    <!-- SideNavBar -->
+    <aside class="fixed left-0 top-0 h-screen w-[260px] bg-slate-50 flex flex-col p-4 space-y-2 border-r border-slate-200/50 z-50">
+        <div class="px-2 py-4 mb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold text-slate-900 leading-tight">OwletCampus</h1>
+                    <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Admin</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">grid_view</span>Dashboard
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 bg-indigo-50 text-indigo-600 rounded-lg font-bold text-[13px]" href="#">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assignment</span>Assessments
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">layers</span>Test Series
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">article</span>Blog Management
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">play_circle</span>Video Nuggets
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">school</span>Courses
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">route</span>Learning Paths
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">analytics</span>Platform Metrics
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-100 transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined text-[20px]">flag</span>Feature Flags
+            </a>
+        </nav>
+        <div class="mt-auto space-y-4">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.1em] mb-2">Workspace</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600">
+                        <span class="material-symbols-outlined text-lg">hub</span>
+                    </div>
+                    <span class="text-[13px] font-bold text-slate-700">IIT Madras - CS</span>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-200/50 transition-all rounded-lg" href="#">
+                    <span class="material-symbols-outlined text-xl">help</span>Help
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-slate-600 text-[13px] font-medium hover:bg-slate-200/50 transition-all rounded-lg" href="#">
+                    <span class="material-symbols-outlined text-xl">logout</span>Logout
+                </a>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <div class="ml-[260px] flex flex-col min-h-screen">
+        <!-- TopAppBar -->
+        <header class="sticky top-0 z-40 h-16 w-full border-b bg-white/80 backdrop-blur-md border-slate-200 flex items-center justify-between px-6">
+            <div class="flex items-center gap-6 flex-1">
+                <div class="relative w-full max-w-md">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input class="w-full bg-slate-100/50 border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 transition-all" placeholder="Search platform..." type="text"/>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="h-8 w-px bg-slate-200 mx-2"></div>
+                <button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <div class="flex items-center gap-3 ml-2 cursor-pointer hover:bg-slate-50 p-1 rounded-full pr-4 transition-colors">
+                    <img alt="User profile" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQtaopeXkRHY3RNTg4SMWNo3zAysogrxrgR6jrLuC-tJhBcqNYOl5GAglsxJk3jq4lYnNDuHGsnCh5YSa0hlh_LZVvICn-dGieMoGlmJoxpdEahDrSPXODphA-1I_tXTER9_h5GKXn2RyiovdIthEiGEMIZnxC2LKIVkbRAI7jXWbeZOpbCWMlRzNu3-khrTY5Z6MmchS4FI9epZjOfxSlUwMmkKLMy1-Tf42ROfOifjadB4njZSaKoREP2SIQ7OQbgSiAHNvLcrg"/>
+                    <div class="hidden lg:block">
+                        <p class="text-xs font-bold text-slate-900 leading-none">Prof. Arjun</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Super Admin</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Canvas -->
+        <main class="p-stack-lg flex-grow">
+            <!-- Page Header & Stepper Panel -->
+            <div class="bg-white border border-slate-200 p-container-padding rounded-xl mb-panel-gap">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+                    <div>
+                        <h2 class="font-h2 text-h2 text-on-surface">Finalize Assessment Details</h2>
+                        <p class="font-body-md text-body-md text-secondary">Review and configure the final security and
+                            access parameters for your AI-generated assessment.</p>
+                    </div>
+                    <div
+                        class="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full font-label-md text-label-md">
+                        <span class="material-symbols-outlined text-sm" data-icon="auto_awesome"
+                            style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        AI Powered Creation
+                    </div>
+                </div>
+                <!-- Horizontal Stepper -->
+                <div class="flex items-center justify-between max-w-4xl mx-auto">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center gap-2 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+                        </div>
+                        <span class="font-caption text-caption text-primary">Context</span>
+                    </div>
+                    <div class="flex-grow h-0.5 bg-primary -mx-4 mb-6"></div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center gap-2 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+                        </div>
+                        <span class="font-caption text-caption text-primary">Content</span>
+                    </div>
+                    <div class="flex-grow h-0.5 bg-primary -mx-4 mb-6"></div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center gap-2 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+                        </div>
+                        <span class="font-caption text-caption text-primary">Review</span>
+                    </div>
+                    <div class="flex-grow h-0.5 bg-primary -mx-4 mb-6"></div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center gap-2 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+                        </div>
+                        <span class="font-caption text-caption text-primary">Scoring</span>
+                    </div>
+                    <div class="flex-grow h-0.5 bg-primary -mx-4 mb-6"></div>
+                    <!-- Step 5 -->
+                    <div class="flex flex-col items-center gap-2 relative z-10">
+                        <div
+                            class="w-10 h-10 rounded-full bg-primary border-4 border-primary-fixed flex items-center justify-center text-white">
+                            <span class="font-label-md">5</span>
+                        </div>
+                        <span class="font-caption text-caption text-primary font-bold">Finalize</span>
+                    </div>
+                </div>
+            </div>
+            <!-- AI Banner -->
+            <div class="bg-indigo-600 text-white p-4 rounded-xl mb-panel-gap flex items-center gap-3 shadow-sm">
+                <span class="material-symbols-outlined" data-icon="info"
+                    style="font-variation-settings: 'FILL' 1;">info</span>
+                <span class="font-body-md font-medium text-white">✨ AI Generated Assessment – You can review and edit
+                    all fields before publishing to students.</span>
+            </div>
+            <!-- Main Config Panel -->
+            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <!-- Tabs Navigation -->
+                <div class="flex border-b border-slate-200 bg-slate-50/50">
+                    <button
+                        class="px-8 py-4 border-b-2 border-indigo-600 text-indigo-600 font-label-md text-label-md bg-white">Assessment
+                        Details</button>
+                    <button class="px-8 py-4 text-secondary hover:text-primary font-label-md text-label-md">Questions
+                        (24)</button>
+                    <button class="px-8 py-4 text-secondary hover:text-primary font-label-md text-label-md">Time
+                        Controls</button>
+                    <button class="px-8 py-4 text-secondary hover:text-primary font-label-md text-label-md">Access &amp;
+                        Security</button>
+                </div>
+                <!-- Tab Content -->
+                <div class="p-container-padding">
+                    <div class="grid grid-cols-12 gap-stack-lg">
+                        <!-- Left Column: Primary Settings -->
+                        <div class="col-span-12 lg:col-span-8 space-y-stack-lg">
+                            <div class="space-y-stack-md">
+                                <h3 class="font-h3 text-h3 text-on-surface">Access Settings</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+                                    <label class="block group cursor-pointer">
+                                        <input checked="" class="sr-only peer" name="access" type="radio"
+                                            value="public" />
+                                        <div
+                                            class="p-stack-md border border-slate-200 rounded-xl peer-checked:border-primary peer-checked:bg-primary-fixed/10 transition-all">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="material-symbols-outlined text-primary"
+                                                    data-icon="public">public</span>
+                                                <div
+                                                    class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center">
+                                                    <div
+                                                        class="w-2 h-2 rounded-full bg-white opacity-0 peer-checked:opacity-100">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <p class="font-label-md text-on-surface">Public Assessment</p>
+                                            <p class="font-caption text-secondary mt-1">Available to all students in the
+                                                assigned campus.</p>
+                                        </div>
+                                    </label>
+                                    <label class="block group cursor-pointer">
+                                        <input class="sr-only peer" name="access" type="radio" value="restricted" />
+                                        <div
+                                            class="p-stack-md border border-slate-200 rounded-xl peer-checked:border-primary peer-checked:bg-primary-fixed/10 transition-all">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="material-symbols-outlined text-secondary"
+                                                    data-icon="lock_person">lock_person</span>
+                                                <div
+                                                    class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center">
+                                                    <div
+                                                        class="w-2 h-2 rounded-full bg-white opacity-0 peer-checked:opacity-100">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <p class="font-label-md text-on-surface">Restricted Access</p>
+                                            <p class="font-caption text-secondary mt-1">Only students with specific
+                                                invites or roles can access.</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="space-y-stack-md pt-stack-md border-t border-slate-100">
+                                <h3 class="font-h3 text-h3 text-on-surface">Security Protocol</h3>
+                                <div class="space-y-stack-md">
+                                    <div>
+                                        <label class="block font-label-md text-secondary mb-2">Set Password
+                                            (Optional)</label>
+                                        <div class="relative max-w-md">
+                                            <span
+                                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                                                data-icon="key">key</span>
+                                            <input
+                                                class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+                                                placeholder="Enter secure access key" type="password" />
+                                        </div>
+                                        <p class="font-caption text-slate-500 mt-2">Students must enter this key to
+                                            start the assessment.</p>
+                                    </div>
+                                    <div class="flex flex-col gap-4">
+                                        <div
+                                            class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+                                            <div class="flex items-center gap-3">
+                                                <span class="material-symbols-outlined text-secondary"
+                                                    data-icon="replay">replay</span>
+                                                <div>
+                                                    <p class="font-label-md text-on-surface">Attempt Limits</p>
+                                                    <p class="font-caption text-secondary">Number of times a student can
+                                                        take this test.</p>
+                                                </div>
+                                            </div>
+                                            <select class="border-slate-200 rounded-lg text-sm bg-white min-w-[120px]">
+                                                <option>Single (1)</option>
+                                                <option>Limited (2)</option>
+                                                <option>Limited (3)</option>
+                                                <option>Unlimited</option>
+                                            </select>
+                                        </div>
+                                        <div
+                                            class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+                                            <div class="flex items-center gap-3">
+                                                <span class="material-symbols-outlined text-secondary"
+                                                    data-icon="tab">tab</span>
+                                                <div>
+                                                    <p class="font-label-md text-on-surface">Switch Warning</p>
+                                                    <p class="font-caption text-secondary">Prohibit students from
+                                                        changing browser tabs.</p>
+                                                </div>
+                                            </div>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input checked="" class="sr-only peer" type="checkbox" value="" />
+                                                <div
+                                                    class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right Column: Summary Card -->
+                        <div class="col-span-12 lg:col-span-4">
+                            <div
+                                class="sticky top-stack-lg border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                                <div class="bg-slate-50 p-stack-md border-b border-slate-200">
+                                    <p class="font-label-md text-secondary uppercase tracking-wider">Assessment Summary
+                                    </p>
+                                </div>
+                                <div class="p-stack-md space-y-stack-md bg-white">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                                            <img alt="Assessment Cover" class="w-full h-full object-cover"
+                                                data-alt="Stylized 3D rendering of an exam paper with abstract geometric shapes in indigo and white background"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0GIa57isD6LRUjjoVfLnE3PjdqlUzJ5nXW-U87OJNXBATCwMPbqpwn4FfJ-V0rA8f1rx82Bd_aJkSjRRW9Q7NQHfD7VPa8diH2Od3531pfco8r8fVZhVljxKfbjLNppAWBxY4pyd-CZlgEJ_TlHIHDUvEzcjlWwcpRaG4Avd0RbjJqpU-igk8IIaTZXYBDk-dFJaiphudgvCh1nvZG8XgETK7LPvKVCvTdeqGVQxC8ESvvNWS4nvmgn98-6hqXH49Zp5LDbm8rCc" />
+                                        </div>
+                                        <div>
+                                            <p class="font-h3 text-on-surface leading-tight">Advanced Thermodynamics
+                                                Mid-Term</p>
+                                            <p class="font-caption text-indigo-600 mt-1">Mechanical Engineering</p>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-stack-sm pt-stack-sm border-t border-slate-100">
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-secondary flex items-center gap-1.5">
+                                                <span class="material-symbols-outlined text-[18px]"
+                                                    data-icon="help_center">help_center</span>
+                                                Total Questions
+                                            </span>
+                                            <span class="font-semibold">24</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-secondary flex items-center gap-1.5">
+                                                <span class="material-symbols-outlined text-[18px]"
+                                                    data-icon="schedule">schedule</span>
+                                                Duration
+                                            </span>
+                                            <span class="font-semibold">45 Mins</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-secondary flex items-center gap-1.5">
+                                                <span class="material-symbols-outlined text-[18px]"
+                                                    data-icon="military_tech">military_tech</span>
+                                                Total Marks
+                                            </span>
+                                            <span class="font-semibold">100</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-secondary-container rounded-lg">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="material-symbols-outlined text-on-secondary-container text-sm"
+                                                data-icon="published_with_changes">published_with_changes</span>
+                                            <p class="font-label-md text-on-secondary-container">Status</p>
+                                        </div>
+                                        <p class="text-sm text-on-secondary-container">Ready to publish. This will be
+                                            visible to 142 enrolled students.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sticky Footer Actions -->
+                <div
+                    class="p-container-padding border-t border-slate-200 bg-white flex items-center justify-between gap-4">
+                    <button
+                        class="flex items-center gap-2 px-6 py-2.5 text-secondary hover:bg-slate-50 border border-slate-200 rounded-lg transition-all scale-98 font-label-md">
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+                        Previous Step
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <button
+                            class="px-8 py-2.5 border border-indigo-600 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all scale-98 font-label-md">
+                            Save as Draft
+                        </button>
+                        <button
+                            class="px-10 py-2.5 bg-primary text-white hover:bg-primary/90 rounded-lg transition-all shadow-md shadow-indigo-200 scale-98 font-label-md flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm" data-icon="rocket_launch"
+                                style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+                            Publish Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Spacing -->
+            <div class="h-panel-gap"></div>
+        </main>
+    </div>
+</body>
+
+</html>
